@@ -1,8 +1,8 @@
 Welcome to the ```mlgwsa``` wiki!
 
-### Source of data :     Because of copyright, we can not publish original data. The Updated data is accessible freely from www.ppmi-info.org/data. *****
-
-### Synthetic data :      ParkinsonData [link] includes a  Synthetic data  that it is prepared for training and is not for research or citation. 
+### Source of data :    
+ Because of copyright, we can not publish original data. The Updated data is accessible freely from www.ppmi-info.org/data. 
+We prepared a synthetic data, entitled "ParkinsonData" [link] for training and is not for research\citation. 
 
 ### library 
 The source of library is stored in Github, to install the library, run the following codes 
