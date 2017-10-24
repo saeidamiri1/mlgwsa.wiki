@@ -56,3 +56,12 @@ We can add more constraint,
 ```
 
 <p><img src="https://github.com/saeidamiri1/generalfiles/blob/mlgwsa/enhc.jpeg" alt="">
+
+
+Plot the data on the increased scale 
+ ```{r, echo = TRUE}
+> hcdt2b<-hclust(as.dist(dt2/max(dt2)), method = "average", members = NULL)
+> plot(hcdt2b,label=labfem)
+```
+<p><img src="https://github.com/saeidamiri1/generalfiles/blob/mlgwsa/hc1b.jpeg" alt="">
+
