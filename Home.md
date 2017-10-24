@@ -1,4 +1,4 @@
-Welcome to the ```mlgwsa``` wiki!
+Supplementary codes for "Amiri, S., Ivo, D. (2017). Information Theoretic Approach for Genome-Wide Association Study of Parkinson's Disease".
 
 ### Source of data :    
  Because of copyright, we can not publish original data. The Updated data is accessible freely from www.ppmi-info.org/data. 
