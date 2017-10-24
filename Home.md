@@ -54,3 +54,5 @@ We can add more constraint,
 >hcdt2<-hclust(as.dist(dt2), method = "average", members = NULL)
 >plot(hcdt2,label=labfem)
 ```
+
+<p><img src="https://github.com/saeidamiri1/generalfiles/blob/mlgwsa/enhc.jpeg" alt="">
