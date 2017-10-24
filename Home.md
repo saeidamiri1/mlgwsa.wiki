@@ -42,3 +42,15 @@ CTN2<-function(x){
 
 The result is presented in the following figure
  <p><img src="https://github.com/saeidamiri1/generalfiles/blob/mlgwsa/hcen1.jpeg" alt="">
+
+
+We can add more constraint,  
+ ```{r, echo = TRUE}
+> vsfeent2<-which(COfe/2>PDfe)
+> length(vsfeent2)
+[1] 40027
+
+>dt2<-Distwhole(SNPdatafemPD,SNPdatafemCO,vsfeent2)
+>hcdt2<-hclust(as.dist(dt2), method = "average", members = NULL)
+>plot(hcdt2,label=labfem)
+```
