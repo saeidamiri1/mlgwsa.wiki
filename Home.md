@@ -65,3 +65,40 @@ Plot the data on the increased scale
 ```
 <p><img src="https://github.com/saeidamiri1/generalfiles/blob/mlgwsa/hc1b.jpeg" alt="">
 
+
+
+### High Frequent via  Bootstrap
+
+
+To get HFb, one can run the following code, since it is time consuming, it is better to use the computing system to run it
+
+ ```{r, echo = TRUE}
+> nPD<-dim(SNPdatafemPD)[1]
+> nCO<-dim(SNPdatafemCO)[1]
+> 
+> B<-500
+> vsfeentR<-list()
+> for(b in 1:B){
++     sxx1<-sort(unique(sample(nPD,nPD,replace=TRUE)))
++     sxx2<-sort(unique(sample(nCO,nCO,replace=TRUE)))
++     
++     SNPdatafemPDR<-SNPdatafemPD[ sxx1,]
++     SNPdatafemCOR<-SNPdatafemCO[ sxx2,]
++     PDfeR<-IBC(SNPdatafemPDR)
++     COfeR<-IBC(SNPdatafemCOR)
++     
++     vsfeentR[[b]]<-which(COfeR/2>PDfeR)
++ }
+
+
+> Alpha<-0.80
+> hfb<-HFB(vsfeentR,Alpha)
+> length(hfb)
+[1] 18543
+> dt2<-Distwhole(SNPdatafemPD,SNPdatafemCO,hfb)
+> hcdt2<-hclust(as.dist(dt2), method = "average", members = NULL)
+> plot(hcdt2,label=labfem)
+> plot(hcdt2,label=labfem,xlab="")
+}
+
+<p><img src="https://github.com/saeidamiri1/generalfiles/blob/mlgwsa/hcdt2.jpeg" alt="">
