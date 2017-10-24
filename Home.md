@@ -100,5 +100,27 @@ To get HFb, one can run the following code, since it is time consuming, it is be
 > plot(hcdt2,label=labfem)
 > plot(hcdt2,label=labfem,xlab="")
 }
+ ```
 
 <p><img src="https://github.com/saeidamiri1/generalfiles/blob/mlgwsa/hcdt2.jpeg" alt="">
+
+
+### Influential range. 
+Influential Range is a subset of sequential informative variables and they can be parts of genes or chromosomes, the easiest way to find influential range is to go through the sequential indices of informative variables,  to achieve it can plot the difference of sequential indices of informative variables. 
+
+ ```{r, echo = TRUE}
+ts.plot(diff(hfbs),xlab="diff", ylab="value")
+ ```{r, echo = TRUE}
+The result is presented in the following figure. 
+
+<p><img src="https://github.com/saeidamiri1/generalfiles/blob/mlgwsa/tshfbexample.jpeg" alt="">
+
+
+One can put a constraint on the range to see the more clearly, for instance the following codes shows the range that the distance is not more than three. 
+
+ ```{r, echo = TRUE}
+hfbs3<-which(diff(hfbs)<3)+1
+ts.plot(diff(hfbs[hfbs3]),xlab="diff", ylab="value")
+ ```{r, echo = TRUE}
+
+<p><img src="https://github.com/saeidamiri1/generalfiles/blob/mlgwsa/tshfbexample3.jpeg" alt="">
