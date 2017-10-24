@@ -41,4 +41,4 @@ CTN2<-function(x){
 
 
 The result is presented in the following figure
- <p><img src="https://raw.githubusercontent.com/saeidamiri1/msktuple/figure/figures/ens.jpeg" alt="">
+ <p><img src="https://github.com/saeidamiri1/generalfiles/blob/mlgwsa/hcen1.jpeg" alt="">
