@@ -110,7 +110,7 @@ Influential Range is a subset of sequential informative variables and they can b
 
  ```{r, echo = TRUE}
 ts.plot(diff(hfbs),xlab="diff", ylab="value")
- ```{r, echo = TRUE}
+ ```
 The result is presented in the following figure. 
 
 <p><img src="https://github.com/saeidamiri1/generalfiles/blob/mlgwsa/tshfbexample.jpeg" alt="">
@@ -121,6 +121,6 @@ One can put a constraint on the range to see the more clearly, for instance the 
  ```{r, echo = TRUE}
 hfbs3<-which(diff(hfbs)<3)+1
 ts.plot(diff(hfbs[hfbs3]),xlab="diff", ylab="value")
- ```{r, echo = TRUE}
+ ```
 
 <p><img src="https://github.com/saeidamiri1/generalfiles/blob/mlgwsa/tshfbexample3.jpeg" alt="">
