@@ -111,7 +111,7 @@ To get HFb, one can run the following code, since it is time consuming, it is be
 > hcdt2<-hclust(as.dist(dt2), method = "average", members = NULL)
 > plot(hcdt2,label=labfem)
 > plot(hcdt2,label=labfem,xlab="")
-}
+
  ```
 
 <p><img src="https://github.com/saeidamiri1/generalfiles/blob/mlgwsa/hcdt2.jpeg" alt="">
