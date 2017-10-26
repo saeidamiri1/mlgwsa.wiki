@@ -19,32 +19,40 @@ Original data are accessible from www.ppmi-info.org/data.
 
 ### Convert data
 
-The calculations in R on the numerical values is generally faster than the characteristic value and also take less storage space, hence we use {NA,1,2,3,4} instead {0,A,C,T,G}, it can be done using the  following codes
-
-
+The calculations in R on the numerical values is generally faster than the characteristic value and also take less storage space, hence we use {NA,1,2,3,4} instead {0,A,C,T,G}. Let the SNPexample be a matrix including the {A,C,T,G}  and unknown values of {0,I,D}, then they can be converted by the following codes, 
  ```{r, echo = TRUE}
-CN4<-function(XX0){
-  XX1<-NULL
-  XX1[XX0=='0'| XX0=='I'| XX0=='D' ]<-NA  
-  XX1[XX0=='A']<-1
-  XX1[XX0=='T']<-2
-  XX1[XX0=='C']<-3
-  XX1[XX0=='G']<-4
-  return(XX1)
-}
-
-CTN2<-function(x){
-  x<-t(x)
-  data0<-matrix(,nrow=(dim(x)[1]), ncol=(dim(x)[2]))
-  for(i in 1:(dim(x)[2])){
-    data0[,i]<-CN4(x[,i])
-  }
-  t(data0)
-}
+SNPfemale<-CTN(SNPexample)
 ```
 
+### Feature selection via Information based criterion (IBC)
 
-The result is presented in the following figure
+The informative variables via IBC can be obtained using the following codes
+ ```{r, echo = TRUE}
+# load the data set
+>library("ParkinsonData")
+>data(SNPdatafemCO)
+>data(SNPdatafemPD)
+
+# assign the label
+>labfem<-c(rep("P",dim(SNPdatafemPD)[1]),rep("C",dim(SNPdatafemCO)[1]))
+
+# calculate the IBC for the Parkinson and Parkinson-free
+>PDfe<-IBC(SNPdatafemPD)
+>COfe<-IBC(SNPdatafemCO)
+
+# select variable with lower uncertainty for the Parkinson
+
+> vsfeent1<-which(COfe>PDfe)
+> length(vsfeent1)
+[1] 141332
+
+# calculate the dissimilarity of data on the informative variables
+>dt1<-Distwhole(SNPdatafemPD,SNPdatafemCO,vsfeent1)
+# calculate the dendrogram 
+>hcdt1<-hclust(as.dist(dt1), method = "average", members = NULL)
+>plot(hcdt1,label=labfem)
+ ```
+
  <p><img src="https://github.com/saeidamiri1/generalfiles/blob/mlgwsa/hcen1.jpeg" alt="">
 
 
