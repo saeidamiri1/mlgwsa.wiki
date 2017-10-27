@@ -2,7 +2,7 @@ Supplementary codes for "Amiri, S., Ivo, D. (2017). Information Theoretic Approa
 
 ### Source of data :    
  Because of copyright, we can not publish original data. The Updated data is accessible freely from www.ppmi-info.org/data. 
-We prepared a synthetic data, entitled "ParkinsonData" [link] for training and is not for research\citation. 
+We prepared a synthetic data for training and demonstrating the library, they are not for research\citation. 
 
 ### library 
 The source of library is stored in Github, to install the library, run the following codes 
