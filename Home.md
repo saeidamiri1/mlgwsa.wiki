@@ -1,5 +1,10 @@
 Supplementary codes for "Amiri, S., Ivo, D. (2017). Information Theoretic Approach for Genome-Wide Association Study of Parkinson's Disease".
 
+### Data Set
+PPMI single nucleotide polymorphism (SNP) genotyping was done using Illumina Immunochip on 523 whole-blood extracted DNA samples collected according to the PPMI Research Biomarkers Laboratory Manual, see see IPDGC (2011). The Immunochip is an Illumina Infinium iSelect HD Custom Genotyping array containing 196,524 polymorphisms (718 small insertion deletions, 195,806 SNPs) designed to perform deep replication of major autoimmune and inflammatory diseases, and fine mapping of established GWAS significant loci. Included are 1,920 SNPs designed to replicate Parkinsons disease associated loci. Genotyping on Illumina Immunochip array relied on Illumina (Illumina, Inc. San Diego) protocol. The Genotyping Analysis Module within Genome Studio version 1.9.4 was used to analyze the data thresholding the call rate for sample inclusion at 95\%. Quality control of sample handling was determined by comparing the subjects sex reported by Coriell Institute for Medical Research with the genotypic sex estimated from X chromosome heterogeneity. X chromosome heterogeneity calculations were based on common SNPs from the International HapMap Project that had genotypes with missingness <5\% and Hardy-Weinberg equilibrium (HWE) p_values > 10^{-5}. Samples containing discrepancies between reported sex and genotypic estimated sex were excluded. 
+Original data are accessible from www.ppmi-info.org/data. 
+
+
 ### Source of data :    
  Because of copyright, we can not publish original data. The updated data is accessible freely from www.ppmi-info.org/data. 
 We prepared a synthetic data for training and demonstrating the library, they are not for research\citation. 
@@ -12,10 +17,6 @@ library(devtools)
 install_github("saeidamiri1/mlgwsa")
 ``` 
 
-### Data Set
-PPMI single nucleotide polymorphism (SNP) genotyping was done using Illumina Immunochip on 523 whole-blood extracted DNA samples collected according to the PPMI Research Biomarkers Laboratory Manual, see see IPDGC (2011). The Immunochip is an Illumina Infinium iSelect HD Custom Genotyping array containing 196,524 polymorphisms (718 small insertion deletions, 195,806 SNPs) designed to perform deep replication of major autoimmune and inflammatory diseases, and fine mapping of established GWAS significant loci. Included are 1,920 SNPs designed to replicate Parkinsons disease associated loci. Genotyping on Illumina Immunochip array relied on Illumina (Illumina, Inc. San Diego) protocol. The Genotyping Analysis Module within Genome Studio version 1.9.4 was used to analyze the data thresholding the call rate for sample inclusion at 95\%. Quality control of sample handling was determined by comparing the subjects sex reported by Coriell Institute for Medical Research with the genotypic sex estimated from X chromosome heterogeneity. X chromosome heterogeneity calculations were based on common SNPs from the International HapMap Project that had genotypes with missingness <5\% and Hardy-Weinberg equilibrium (HWE) p_values > 10^{-5}. Samples containing discrepancies between reported sex and genotypic estimated sex were excluded. 
-Original data are accessible from www.ppmi-info.org/data. 
-
 
 ### Convert data
 
@@ -23,6 +24,11 @@ The calculations in R on the numerical values is generally faster than the chara
  ```{r, echo = TRUE}
 SNPfemale<-CtN(SNPexample)
 ```
+
+
+### Synthetic data
+
+As mentioned earlier, the updated data is accessible freely from www.ppmi-info.org/data and we are not allowed to publish the original data. We created two datasets ```SNPgroupC``` and ```SNPgroupP``` for running the codes. Please replace ```SNPdatafemCO``` and ```SNPdatafemPD``` with  ```SNPgroupC``` and ```SNPgroupP``` in the following codes.  
 
 ### Feature selection via Information based criterion (IBC)
 
