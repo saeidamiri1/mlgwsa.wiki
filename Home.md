@@ -29,7 +29,6 @@ SNPfemale<-CTN(SNPexample)
 The informative variables via IBC can be obtained using the following codes
  ```{r, echo = TRUE}
 # load the data set
->library("ParkinsonData")
 >data(SNPdatafemCO)
 >data(SNPdatafemPD)
 
