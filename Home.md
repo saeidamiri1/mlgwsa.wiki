@@ -1,7 +1,7 @@
 Supplementary codes for "Amiri, S., Ivo, D. (2017). Information Theoretic Approach for Genome-Wide Association Study of Parkinson's Disease".
 
 ### Source of data :    
- Because of copyright, we can not publish original data. The Updated data is accessible freely from www.ppmi-info.org/data. 
+ Because of copyright, we can not publish original data. The updated data is accessible freely from www.ppmi-info.org/data. 
 We prepared a synthetic data for training and demonstrating the library, they are not for research\citation. 
 
 ### library 
@@ -21,12 +21,13 @@ Original data are accessible from www.ppmi-info.org/data.
 
 The calculations in R on the numerical values is generally faster than the characteristic value and also take less storage space, hence we use {NA,1,2,3,4} instead {0,A,C,T,G}. Let the SNPexample be a matrix including the {A,C,T,G}  and unknown values of {0,I,D}, then they can be converted by the following codes, 
  ```{r, echo = TRUE}
-SNPfemale<-CTN(SNPexample)
+SNPfemale<-CtN(SNPexample)
 ```
 
 ### Feature selection via Information based criterion (IBC)
 
-The informative variables via IBC can be obtained using the following codes
+The informative variables via IBC can be obtained using the following codes, the library includes two synthetic data, ```SNPgroupC``` and ```SNPgroupP```, replace ```SNPdatafemCO``` and ```SNPdatafemPD``` and run them. 
+
  ```{r, echo = TRUE}
 # load the data set
 >data(SNPdatafemCO)
