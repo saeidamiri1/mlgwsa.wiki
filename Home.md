@@ -33,14 +33,14 @@ The informative variables via IBC can be obtained using the following codes, the
 >data(SNPdatafemCO)
 >data(SNPdatafemPD)
 
-# assign the label
+# Assign the label
 >labfem<-c(rep("P",dim(SNPdatafemPD)[1]),rep("C",dim(SNPdatafemCO)[1]))
 
-# calculate the IBC for the Parkinson and Parkinson-free
+# Calculate the IBC for the Parkinson and Parkinson-free
 >PDfe<-IBC(SNPdatafemPD)
 >COfe<-IBC(SNPdatafemCO)
 
-# select variable with lower uncertainty for the Parkinson
+# Select variables with lower uncertainty for the Parkinson
 
 > vsfeent1<-which(COfe>PDfe)
 > length(vsfeent1)
@@ -55,7 +55,6 @@ The informative variables via IBC can be obtained using the following codes, the
 
  <p><img src="https://github.com/saeidamiri1/generalfiles/blob/mlgwsa/hcen1.jpeg" alt="">
 
-
 We can add more constraint,  
  ```{r, echo = TRUE}
 > vsfeent2<-which(COfe/2>PDfe)
@@ -69,7 +68,6 @@ We can add more constraint,
 
 <p><img src="https://github.com/saeidamiri1/generalfiles/blob/mlgwsa/enhc.jpeg" alt="">
 
-
 Plot the data on the increased scale 
  ```{r, echo = TRUE}
 > hcdt2b<-hclust(as.dist(dt2/max(dt2)), method = "average", members = NULL)
@@ -78,11 +76,9 @@ Plot the data on the increased scale
 <p><img src="https://github.com/saeidamiri1/generalfiles/blob/mlgwsa/hc1b.jpeg" alt="">
 
 
-
 ### High Frequent via  Bootstrap
 
-
-To get HFb, one can run the following code, since it is time consuming, it is better to use the computing system to run it
+To get HFb, one can run the following code, since it is time consuming, it is better to run the calculations in parallel 
 
  ```{r, echo = TRUE}
 > nPD<-dim(SNPdatafemPD)[1]
@@ -118,7 +114,7 @@ To get HFb, one can run the following code, since it is time consuming, it is be
 
 
 ### Influential range. 
-Influential Range is a subset of sequential informative variables and they can be parts of genes or chromosomes, the easiest way to find influential range is to go through the sequential indices of informative variables,  to achieve it can plot the difference of sequential indices of informative variables. 
+Influential Range is a subset of sequential informative variables and they can be parts of genes or chromosomes, the easiest way to find influential range is  exploring the sequential indices of informative variables,  plot the difference of sequential indices of informative variables. 
 
  ```{r, echo = TRUE}
 ts.plot(diff(hfbs),xlab="diff", ylab="value")
@@ -128,7 +124,7 @@ The result is presented in the following figure.
 <p><img src="https://github.com/saeidamiri1/generalfiles/blob/mlgwsa/tshfbexample.jpeg" alt="">
 
 
-One can put a constraint on the range to see the more clearly, for instance the following codes shows the range that the distance is not more than three. 
+One can put a constraint on the range to see the more clearly, for instance the following codes shows the range that the difference is not more than three. 
 
  ```{r, echo = TRUE}
 hfbs3<-which(diff(hfbs)<3)+1
